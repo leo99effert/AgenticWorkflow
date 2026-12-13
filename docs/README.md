@@ -3,6 +3,7 @@
 * This wiki is the single source of truth for AgenticWorkflow.
 * AgenticWorkflow is developed using Spec-Driven Development (SDD), with this wiki as its foundation.
 * The operator edits this wiki, not the AI model.
+* The AI model flags every potential problem in the wiki upon discovery
 * All requirements are documented in this wiki.
 * All features are specified before implementation.
 * All implementation must adhere to the specifications.
