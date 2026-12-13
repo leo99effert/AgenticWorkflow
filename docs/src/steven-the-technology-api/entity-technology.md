@@ -1,5 +1,5 @@
 # Entity: Technology
 
-* Short Name
+* Short Name (key)
 * Full Name
 * Description
