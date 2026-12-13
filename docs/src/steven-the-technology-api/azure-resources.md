@@ -1,4 +1,4 @@
-# Azure resources
+# Azure Resources
 
 * Resource Group — rg-steven
 * App service plan — asp-agenticworkflow
