@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Root](README.md)
+* [Wiki](README.md)
 
 ## Specs
 
