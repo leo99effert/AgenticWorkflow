@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: AgenticWorkflow
+  structure:
+    - type: space
+      key: space-docs
+      title: AgenticWorkflow
+      path: docs
+      default: true
+      content:
+        directory: ./docs
