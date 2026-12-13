@@ -10,3 +10,4 @@
     * [Azure resources](src/steven-the-technology-api/azure-resources.md)
     * [Entity: Technology](src/steven-the-technology-api/entity-technology.md)
     * [API Endpoints](src/steven-the-technology-api/api-endpoints.md)
+    * [Architectural decisions](src/steven-the-technology-api/architectural-decisions.md)
