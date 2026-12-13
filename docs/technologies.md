@@ -1,4 +1,5 @@
 # Technologies
 
 * .NET 11
-* SQL
+* Azure SQL Database
+

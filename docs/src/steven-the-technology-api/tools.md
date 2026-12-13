@@ -1,4 +1,3 @@
 # Tools
 
-* dotnet entity framework
-
+* dotnet-ef
