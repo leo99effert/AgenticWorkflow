@@ -1,6 +1,7 @@
 # Table of contents
 
 * [Wiki](README.md)
+* [AI agents](ai-agents.md)
 * [Technologies](technologies.md)
 * [src](src/README.md)
   * [Steven the technology API](src/steven-the-technology-api/README.md)
