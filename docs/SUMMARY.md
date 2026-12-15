@@ -12,6 +12,5 @@
     * [API Endpoints](src/steven-the-technology-api/api-endpoints.md)
     * [Architectural decisions](src/steven-the-technology-api/architectural-decisions.md)
     * [Tools](src/steven-the-technology-api/tools.md)
-    * [Current Stage](src/steven-the-technology-api/current-stage.md)
     * [Sprints](src/steven-the-technology-api/sprints/README.md)
       * [Sprint 1](src/steven-the-technology-api/sprints/sprint-1.md)
