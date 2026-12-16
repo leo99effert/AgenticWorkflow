@@ -6,4 +6,5 @@
 * Gerald - Gitbook. Help operator learn about Gitbook.
 * Nikita - Names. Help with naming.
 * Ted - Technologies. Investigate technologies needs.
+* Caleb - Coder. Writes the code.
 
