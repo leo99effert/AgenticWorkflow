@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Wiki](README.md)
+* [Wiki Rules](README.md)
 * [AI agents](ai-agents.md)
 * [Technologies](technologies.md)
 * [src](src/README.md)
