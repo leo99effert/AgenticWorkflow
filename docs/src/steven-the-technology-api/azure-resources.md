@@ -1,3 +1,7 @@
+---
+description: All resources are on the region Sweden Central
+---
+
 # Azure Resources
 
 | Resource         | Name                | Type           |
@@ -7,5 +11,4 @@
 | Web App          | app-steven          |                |
 | SQL Server       | sql-steven          |                |
 | SQL Database     | sqldb-steven        | Free           |
-| Region           |                     | swedencentral  |
 
