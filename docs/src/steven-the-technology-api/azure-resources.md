@@ -1,8 +1,11 @@
 # Azure Resources
 
-* Resource Group — rg-steven
-* App service plan — asp-agenticworkflow
-* Web App — app-steven
-* SQL Server — sql-steven
-* SQL Database — sqldb-steven
+| Resource         | Name                | Type           |
+| ---------------- | ------------------- | -------------- |
+| Resource Group   |  rg-steven          |                |
+| App service plan | asp-agenticworkflow | F1 Free, Linux |
+| Web App          | app-steven          |                |
+| SQL Server       | sql-steven          |                |
+| SQL Database     | sqldb-steven        | Free           |
+| Region           |                     | swedencentral  |
 
