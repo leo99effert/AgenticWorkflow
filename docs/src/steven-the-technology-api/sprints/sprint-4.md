@@ -9,3 +9,6 @@ Add packages
 
 Remove the Endpoints no longer needed (edit and get on short-name).
 
+
+
+Scalar UI is implemented and the sprint is done.
