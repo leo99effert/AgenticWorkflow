@@ -14,3 +14,4 @@
     * [Tools](src/steven-the-technology-api/tools.md)
     * [Sprints](src/steven-the-technology-api/sprints/README.md)
       * [Sprint 1](src/steven-the-technology-api/sprints/sprint-1.md)
+      * [Sprint 2](src/steven-the-technology-api/sprints/sprint-2.md)
