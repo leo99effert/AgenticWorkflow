@@ -1,3 +1,7 @@
+---
+description: All agents reading this wiki should be aware of their role.
+---
+
 # AI agents
 
 * Peter - Planner. Only plans development, does not implement.
