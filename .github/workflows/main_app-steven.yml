@@ -1,12 +1,15 @@
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Build and deploy ASP.Net Core app to Azure Web App - app-steven
+name: Build and deploy Steven to Azure Web App - app-steven
 
 on:
   push:
     branches:
       - 'main'
+    paths:
+      - 'StevenTechnologyApi/**'
+      - '.github/workflows/main_app-steven.yml'
   workflow_dispatch:
 
 jobs:
@@ -14,26 +17,41 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read #This is required for actions/checkout
+    defaults:
+      run:
+        working-directory: StevenTechnologyApi
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up .NET Core
+      - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '11.x'
+
+      - name: Install dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 11.0.1
 
       - name: Build with dotnet
         run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish --configuration Release --output ${{ runner.temp }}/app
 
-      - name: Upload artifact for deployment job
+      - name: Create migration bundle
+        run: dotnet ef migrations bundle --configuration Release --output ${{ runner.temp }}/efbundle/efbundle
+
+      - name: Upload app for deployment job
         uses: actions/upload-artifact@v4
         with:
-          name: .net-app
-          path: ${{env.DOTNET_ROOT}}/myapp
+          name: app
+          path: ${{ runner.temp }}/app
+
+      - name: Upload migration bundle for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: efbundle
+          path: ${{ runner.temp }}/efbundle
 
   deploy:
     runs-on: ubuntu-latest
@@ -43,11 +61,23 @@ jobs:
       contents: read #This is required for actions/checkout
 
     steps:
-      - name: Download artifact from build job
+      - name: Download app from build job
         uses: actions/download-artifact@v4
         with:
-          name: .net-app
-      
+          name: app
+          path: app
+
+      - name: Download migration bundle from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: efbundle
+          path: efbundle
+
+      - name: Set up .NET (to run the migration bundle)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.x'
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
@@ -55,11 +85,16 @@ jobs:
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5308E832DD614742B1BDE558B48B234F }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_D0914AF314C84A678DAFE034B717E9EA }}
 
+      # Runs as the identity logged in above (via its Azure CLI session), not as app-steven's managed identity.
+      - name: Update database
+        run: |
+          chmod +x efbundle/efbundle
+          ./efbundle/efbundle --connection "Server=tcp:sql-steven.database.windows.net,1433;Database=sqldb-steven;Authentication=Active Directory Default;Encrypt=True;"
+
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'app-steven'
           slot-name: 'Production'
-          package: .
-          
+          package: app
