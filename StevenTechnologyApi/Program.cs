@@ -1,22 +1,22 @@
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using StevenTechnologyApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<StevenDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Steven")));
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.MapOpenApi();
+app.MapScalarApiReference();
 
 var technologies = app.MapGroup("/technologies");
 
 technologies.MapGet("/", async (StevenDbContext db) =>
     await db.Technologies.ToListAsync());
-
-technologies.MapGet("/{shortName}", async (string shortName, StevenDbContext db) =>
-    await db.Technologies.FindAsync(shortName) is Technology technology
-        ? Results.Ok(technology)
-        : Results.NotFound());
 
 technologies.MapPost("/", async (Technology technology, StevenDbContext db) =>
 {
@@ -25,18 +25,7 @@ technologies.MapPost("/", async (Technology technology, StevenDbContext db) =>
 
     db.Technologies.Add(technology);
     await db.SaveChangesAsync();
-    return Results.Created($"/technologies/{technology.ShortName}", technology);
-});
-
-technologies.MapPut("/{shortName}", async (string shortName, Technology input, StevenDbContext db) =>
-{
-    if (await db.Technologies.FindAsync(shortName) is not Technology technology)
-        return Results.NotFound();
-
-    technology.FullName = input.FullName;
-    technology.Description = input.Description;
-    await db.SaveChangesAsync();
-    return Results.NoContent();
+    return Results.Created((string?)null, technology);
 });
 
 technologies.MapDelete("/{shortName}", async (string shortName, StevenDbContext db) =>
