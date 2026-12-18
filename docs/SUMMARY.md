@@ -15,3 +15,4 @@
     * [Sprints](src/steven-the-technology-api/sprints/README.md)
       * [Sprint 1](src/steven-the-technology-api/sprints/sprint-1.md)
       * [Sprint 2](src/steven-the-technology-api/sprints/sprint-2.md)
+      * [Sprint 3](src/steven-the-technology-api/sprints/sprint-3.md)
