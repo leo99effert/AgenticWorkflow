@@ -1,6 +1,5 @@
 # API Endpoints
 
 * Get all technologies
-* Add technology
-* Remove technology
-
+* Add technology, requires API key
+* Remove technology, requires API key
