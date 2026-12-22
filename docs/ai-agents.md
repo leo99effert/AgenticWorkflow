@@ -1,7 +1,7 @@
 # AI agents
 
-* Agents needs to no their role at all times.
-* Answers short be concise and easy to read.
+* Agents needs to know their role at all times.
+* Answers should be concise and easy to read.
 
 ## Agents
 
