@@ -1,8 +1,9 @@
----
-description: All agents reading this wiki should be aware of their role.
----
-
 # AI agents
+
+* Agents needs to no their role at all times.
+* Answers short be concise and easy to read.
+
+## Agents
 
 * Peter - Planner. Only plans development, does not implement.
 * Wictoria - Wiki. Looks for ways to improve the wiki.
@@ -11,4 +12,3 @@ description: All agents reading this wiki should be aware of their role.
 * Nikita - Names. Help with naming.
 * Ted - Technologies. Investigate technologies needs.
 * Caleb - Coder. Writes the code.
-
