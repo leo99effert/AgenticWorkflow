@@ -20,4 +20,7 @@
   * [Greg the Photo Gallery](src/greg-the-photo-gallery/README.md)
     * [Sprints](src/greg-the-photo-gallery/sprints/README.md)
       * [Sprint 1](src/greg-the-photo-gallery/sprints/sprint-1.md)
+      * [Sprint 2](src/greg-the-photo-gallery/sprints/sprint-2.md)
     * [Azure resources](src/greg-the-photo-gallery/azure-resources.md)
+    * [Technologies](src/greg-the-photo-gallery/technologies.md)
+    * [Packages](src/greg-the-photo-gallery/packages.md)
