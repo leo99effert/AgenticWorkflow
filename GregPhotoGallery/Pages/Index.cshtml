@@ -1,0 +1,42 @@
+@page
+@model GregPhotoGallery.Pages.IndexModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Greg the Photo Gallery</title>
+    <style>
+        body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+        main { flex: 1; min-height: 0; display: grid; grid-template-columns: 4rem 1fr 4rem; align-items: center; }
+        img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+        a { grid-row: 1; align-self: stretch; display: grid; place-items: center; color: inherit; font-size: 2rem; text-decoration: none; }
+        a:hover, a:focus-visible { background: #333; }
+        img { grid-column: 2; grid-row: 1; }
+        .previous { grid-column: 1; }
+        .next { grid-column: 3; }
+        p { margin: 0; padding: .75rem; text-align: center; }
+    </style>
+</head>
+<body>
+@if (Model.PhotoUrl is null)
+{
+    <p>There are no photos yet.</p>
+}
+else
+{
+    <main>
+        @if (Model.Number > 1)
+        {
+            <a class="previous" href="/?number=@(Model.Number - 1)" aria-label="Previous photo">&#8592;</a>
+        }
+        <img src="@Model.PhotoUrl.AbsoluteUri" alt="@Model.PhotoName">
+        @if (Model.Number < Model.Count)
+        {
+            <a class="next" href="/?number=@(Model.Number + 1)" aria-label="Next photo">&#8594;</a>
+        }
+    </main>
+    <p>@Model.Number of @Model.Count</p>
+}
+</body>
+</html>
