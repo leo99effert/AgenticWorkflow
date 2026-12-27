@@ -25,3 +25,5 @@
     * [Technologies](src/greg-the-photo-gallery/technologies.md)
     * [Packages](src/greg-the-photo-gallery/packages.md)
     * [Architectural decisions](src/greg-the-photo-gallery/architectural-decisions.md)
+    * [UI Designs](src/greg-the-photo-gallery/ui-designs/README.md)
+      * [Sprint 3 UI Design](src/greg-the-photo-gallery/ui-designs/sprint-3-ui-design.md)
