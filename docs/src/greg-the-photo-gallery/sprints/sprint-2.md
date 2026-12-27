@@ -4,3 +4,5 @@ Create a minimal Razor Pages Web App. The UI lets the user look at the photos. O
 
 Done when the operator can browse an Azure hosted instance of the UI and view the photos from stgreg->photos.
 
+The photos are viewable in the UI and the sprint is done.
+
