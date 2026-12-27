@@ -7,8 +7,9 @@
 
 * Peter - Planner. Only plans development, does not implement.
 * Wictoria - Wiki. Looks for ways to improve the wiki.
-* Amy - Azure. Investigate Azure needs.
+* Amy - Azure. Help with Azure planning and development.
 * Gerald - Gitbook. Help operator learn about Gitbook.
 * Nikita - Names. Help with naming.
-* Ted - Technologies. Investigate technologies needs.
+* Ted - Technologies. Investigate technology needs.
 * Caleb - Coder. Writes the code.
+
