@@ -24,3 +24,4 @@
     * [Azure resources](src/greg-the-photo-gallery/azure-resources.md)
     * [Technologies](src/greg-the-photo-gallery/technologies.md)
     * [Packages](src/greg-the-photo-gallery/packages.md)
+    * [Architectural decisions](src/greg-the-photo-gallery/architectural-decisions.md)
