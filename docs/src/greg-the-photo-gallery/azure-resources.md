@@ -9,5 +9,5 @@ All resources are in Sweden Central
 | Storage Account  | stgreg              | Standard, LRS  | Private container: photos          |
 | App service plan | asp-agenticworkflow | F1 Free, Linux |                                    |
 | Web App          | app-greg            |                |                                    |
-| Managed Identity |                     |                | Storage Blob Data Reader on stgreg |
+| Managed Identity | id-greg-deploy      |                | Storage Blob Data Reader on stgreg |
 
