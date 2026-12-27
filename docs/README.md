@@ -12,6 +12,7 @@
 * Specifications say what to build and why. They say how only where the operator cares how.
 * Specifications must be clear and consistent. Unclear or conflicting specifications are resolved in the wiki before implementation.
 * Implementation follows the specifications and stays within the current sprint's scope.
+* Applications run on Azure. Agents may run them locally but the operator does not.
 
 ## Details the wiki leaves open
 
