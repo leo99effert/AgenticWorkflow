@@ -36,3 +36,4 @@
       * [Folder](applications/greg-the-photo-gallery/entities/folder.md)
     * [Tools](applications/greg-the-photo-gallery/tools.md)
     * [Backlog](applications/greg-the-photo-gallery/backlog.md)
+    * [Bugs](applications/greg-the-photo-gallery/bugs.md)

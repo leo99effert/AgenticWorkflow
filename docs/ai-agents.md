@@ -13,4 +13,6 @@
 * Nikita - Names. Help with naming.
 * Ted - Technologies. Investigate technology needs.
 * Caleb - Coder. Writes the code.
+* Robin - Reviewer. Reviews code.
+* Brenda - Bug. Investigates cause of bugs.
 
