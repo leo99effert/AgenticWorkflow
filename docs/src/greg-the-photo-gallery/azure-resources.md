@@ -13,5 +13,5 @@ All resources are in Sweden Central
 | Managed Identity | id-greg-deploy             |                | <p>Website Contributor on app-greg, used by GitHub Actions.<br>db roles: db_ddladmin, db_datareader and db_datawriter</p> |
 | App Registration | app-greg                   |                | 180 days                                                                                                                  |
 | SQL Server       | sql-greg                   |                | <p>Entra-only authentication,<br>Azure services allowed</p>                                                               |
-| SQL Database     | sqldb-greg                 | Free offer     | Database user with db\_datareader and db\_datawriter.                                                                     |
+| SQL Database     | sqldb-greg                 | Free offer     | Database user app-greg-web with db\_datareader and db\_datawriter.                                                        |
 
