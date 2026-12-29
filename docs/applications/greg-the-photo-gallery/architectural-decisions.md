@@ -9,3 +9,5 @@
 * A photo without a folder goes in the default folder "Unsorted", which is a folder in the UI but not in the database.
 * Greg reaches the SQL server through managed identity.
 * GitHub Actions runs migrations as an EF bundle, using id-greg-deploy.
+* Renaming a photo renames the file in stgreg: copy to the new name, update the database, then delete the original.
+* Removing a photo deletes the file in stgreg. It can be restored from Azure for 7 days.
