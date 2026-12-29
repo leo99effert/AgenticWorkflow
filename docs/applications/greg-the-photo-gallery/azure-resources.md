@@ -1,4 +1,4 @@
-# Azure resources
+# Azure Resources
 
 All resources are in Sweden Central
 
