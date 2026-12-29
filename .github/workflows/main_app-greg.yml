@@ -29,14 +29,26 @@ jobs:
         with:
           dotnet-version: '11.x'
 
+      - name: Install dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 11.0.1
+
       - name: dotnet publish
         run: dotnet publish --configuration Release --output ${{ runner.temp }}/app
+
+      - name: Create migration bundle
+        run: dotnet ef migrations bundle --configuration Release --output ${{ runner.temp }}/efbundle/efbundle
 
       - name: Upload app for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: app
           path: ${{ runner.temp }}/app
+
+      - name: Upload migration bundle for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: efbundle
+          path: ${{ runner.temp }}/efbundle
 
   deploy:
     runs-on: ubuntu-latest
@@ -51,6 +63,17 @@ jobs:
           name: app
           path: app
 
+      - name: Download migration bundle from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: efbundle
+          path: efbundle
+
+      - name: Set up .NET (to run the migration bundle)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.x'
+
       # Greg's own deployment identity (id-greg-deploy). The tenant and subscription are the same as Steven's.
       - name: Login to Azure
         uses: azure/login@v2
@@ -58,6 +81,14 @@ jobs:
           client-id: ${{ secrets.GREG_AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_5308E832DD614742B1BDE558B48B234F }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_D0914AF314C84A678DAFE034B717E9EA }}
+
+      # Runs as the identity logged in above (via its Azure CLI session), not as app-greg's managed identity.
+      # Runs in the app folder because it needs the app's appsettings.json.
+      - name: Update database
+        working-directory: app
+        run: |
+          chmod +x ../efbundle/efbundle
+          ../efbundle/efbundle
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3

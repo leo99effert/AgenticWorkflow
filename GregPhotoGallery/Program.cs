@@ -1,11 +1,17 @@
 using Azure.Identity;
 using Azure.Storage.Blobs;
+using GregPhotoGallery;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
 builder.Services.AddSingleton(new BlobContainerClient(
     new Uri(builder.Configuration["PhotosContainerUrl"]!), new DefaultAzureCredential()));
+
+// The database pauses when idle and takes about a minute to wake, hence the retries and the long Connect Timeout.
+builder.Services.AddDbContext<GregDbContext>(options => options.UseSqlServer(
+    builder.Configuration.GetConnectionString("Greg"), sql => sql.EnableRetryOnFailure()));
 
 var app = builder.Build();
 
