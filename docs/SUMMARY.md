@@ -22,6 +22,7 @@
       * [Sprint 1](applications/greg-the-photo-gallery/sprints/sprint-1.md)
       * [Sprint 2](applications/greg-the-photo-gallery/sprints/sprint-2.md)
       * [Sprint 3](applications/greg-the-photo-gallery/sprints/sprint-3.md)
+      * [Sprint 4](applications/greg-the-photo-gallery/sprints/sprint-4.md)
     * [Azure Resources](applications/greg-the-photo-gallery/azure-resources.md)
     * [Technologies](applications/greg-the-photo-gallery/technologies.md)
     * [Packages](applications/greg-the-photo-gallery/packages.md)
