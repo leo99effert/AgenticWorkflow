@@ -21,6 +21,7 @@
     * [Sprints](src/greg-the-photo-gallery/sprints/README.md)
       * [Sprint 1](src/greg-the-photo-gallery/sprints/sprint-1.md)
       * [Sprint 2](src/greg-the-photo-gallery/sprints/sprint-2.md)
+      * [Sprint 3](src/greg-the-photo-gallery/sprints/sprint-3.md)
     * [Azure resources](src/greg-the-photo-gallery/azure-resources.md)
     * [Technologies](src/greg-the-photo-gallery/technologies.md)
     * [Packages](src/greg-the-photo-gallery/packages.md)
@@ -30,3 +31,4 @@
     * [Entities](src/greg-the-photo-gallery/entities/README.md)
       * [Photo](src/greg-the-photo-gallery/entities/photo.md)
       * [Folder](src/greg-the-photo-gallery/entities/folder.md)
+    * [Tools](src/greg-the-photo-gallery/tools.md)

@@ -6,3 +6,6 @@
 * Photo links only last 5 minutes to save on cost.
 * Only owners Microsoft account can log in.
 * Folders are one dimensional, there are no folders inside folders
+* A photo without a folder goes in the default folder "Unsorted", which is a folder in the UI but not in the database.
+* Greg reaches the SQL server through managed identity.
+* GitHub Actions runs migrations as an EF bundle, using id-greg-deploy.
