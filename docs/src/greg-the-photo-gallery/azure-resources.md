@@ -12,4 +12,6 @@ All resources are in Sweden Central
 | Managed Identity | app-greg (system-assigned) |                | Storage Blob Data Reader on stgreg                      |
 | Managed Identity | id-greg-deploy             |                | Website Contributor on app-greg, used by GitHub Actions |
 | App Registration |                            |                | 180 days                                                |
+| SQL Server       | sql-greg                   |                |                                                         |
+| SQL Database     | sqldb-greg                 | Free offer     |                                                         |
 

@@ -18,3 +18,4 @@
 
 * The implementing agent decides details the wiki doesn't specify. It picks the simplest option that meets the specification and follows common conventions for the technology.
 * If a detail affects cost, security, stored data or Azure resources, the agent asks the operator instead of deciding.
+* Properties on db fields, that is the agents responsibility

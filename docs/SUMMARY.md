@@ -27,3 +27,6 @@
     * [Architectural decisions](src/greg-the-photo-gallery/architectural-decisions.md)
     * [UI Designs](src/greg-the-photo-gallery/ui-designs/README.md)
       * [Sprint 3 UI Design](src/greg-the-photo-gallery/ui-designs/sprint-3-ui-design.md)
+    * [Entities](src/greg-the-photo-gallery/entities/README.md)
+      * [Photo](src/greg-the-photo-gallery/entities/photo.md)
+      * [Folder](src/greg-the-photo-gallery/entities/folder.md)
