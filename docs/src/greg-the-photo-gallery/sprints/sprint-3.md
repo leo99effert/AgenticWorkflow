@@ -11,3 +11,5 @@ Not included: renaming or deleting folders.
 Not included: deleting or renaming images.
 
 Done when the operator can move a photo to another folder in the Azure hosted UI, and it is still there after a reload.
+
+The folder management works and the sprint is done.

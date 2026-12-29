@@ -2,7 +2,7 @@
 
 * [Wiki Rules](README.md)
 * [AI agents](ai-agents.md)
-* [src](src/README.md)
+* [Applications](src/README.md)
   * [Steven the Technology API](src/steven-the-technology-api/README.md)
     * [Technologies](src/steven-the-technology-api/technologies.md)
     * [Packages](src/steven-the-technology-api/packages.md)
