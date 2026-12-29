@@ -1,43 +1,22 @@
-using Azure.Storage.Blobs;
-using Azure.Storage.Blobs.Specialized;
-using Azure.Storage.Sas;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 namespace GregPhotoGallery.Pages;
 
-// The page holds a link that expires, so the browser must not reuse a stored copy.
-[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class IndexModel(BlobContainerClient photos, GregDbContext db) : PageModel
+public class IndexModel(Gallery gallery) : GalleryPageModel
 {
-    // Unsorted is not in the database, so it has no id.
-    public record FolderItem(int? Id, string Name, int Count);
+    public const int NameMaxLength = 200;
+    public const string RenameDialog = "rename";
 
-    private const string Unsorted = "Unsorted";
-    private static readonly TimeSpan LinkLifetime = TimeSpan.FromMinutes(5);
-
-    // The folder being looked in. Null is Unsorted.
-    [BindProperty(SupportsGet = true)]
-    public int? FolderId { get; set; }
-
-    [BindProperty(SupportsGet = true)]
-    public int Number { get; set; } = 1;
-
-    // What the Undo button needs. TempData keeps it until the next page is shown.
+    // What the Undo button needs after a move.
     [TempData]
     public string? MovedPhoto { get; set; }
     [TempData]
-    public string? MovedTo { get; set; }
-    [TempData]
     public int MovedNumber { get; set; }
 
-    public List<FolderItem> Folders { get; } = [];
-    public FolderItem CurrentFolder { get; private set; } = null!;
-    public string? PhotoName { get; private set; }
+    public List<Gallery.FolderContent> Folders { get; private set; } = [];
+    public Gallery.FolderContent CurrentFolder { get; private set; } = null!;
+    public string? Photo { get; private set; }
     public Uri? PhotoUrl { get; private set; }
-    public string? NewFolderName { get; private set; }
-    public string? NewFolderError { get; private set; }
 
     public Task OnGetAsync(CancellationToken cancellationToken) => LoadAsync(cancellationToken);
 
@@ -46,20 +25,19 @@ public class IndexModel(BlobContainerClient photos, GregDbContext db) : PageMode
         if (!ModelState.IsValid)
             return BadRequest();
 
-        var folderName = to is null
-            ? Unsorted
-            : await db.Folders.Where(f => f.Id == to).Select(f => f.Name).SingleOrDefaultAsync(cancellationToken);
-        if (folderName is null)
+        await LoadAsync(cancellationToken);
+        var folder = Folders.Find(f => f.Id == to);
+        if (folder is null || !Exists(photo))
             return NotFound();
 
-        await MoveAsync(photo, to, cancellationToken);
+        await gallery.MovePhotoAsync(photo, to, cancellationToken);
 
+        Status = $"Moved to {folder.Name}";
         MovedPhoto = photo;
-        MovedTo = folderName;
         MovedNumber = Number;
 
         // The photo has left this folder, so the same number is now the next photo.
-        return RedirectToCurrent();
+        return RedirectToPhoto(Number);
     }
 
     public async Task<IActionResult> OnPostUndoAsync(string photo, CancellationToken cancellationToken)
@@ -67,87 +45,75 @@ public class IndexModel(BlobContainerClient photos, GregDbContext db) : PageMode
         if (!ModelState.IsValid)
             return BadRequest();
 
-        await MoveAsync(photo, FolderId, cancellationToken);
-        return RedirectToCurrent();
+        await gallery.MovePhotoAsync(photo, FolderId, cancellationToken);
+        return RedirectToPhoto(Number);
     }
 
-    public async Task<IActionResult> OnPostCreateFolderAsync(string? name, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostRenameAsync(string photo, string? name, CancellationToken cancellationToken)
     {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        await LoadAsync(cancellationToken);
+        if (!Exists(photo))
+            return NotFound();
+
         name = name?.Trim() ?? "";
+        var oldName = Gallery.PhotoName(photo);
+        var newName = name + Path.GetExtension(oldName);
+        var newPhoto = photo[..^oldName.Length] + newName;
 
-        if (name.Length is 0 or > Folder.NameMaxLength)
-            NewFolderError = $"The name must be 1 to {Folder.NameMaxLength} characters.";
-        else if (name.Equals(Unsorted, StringComparison.OrdinalIgnoreCase)
-            || await db.Folders.AnyAsync(f => f.Name == name, cancellationToken))
-            NewFolderError = "There is already a folder with that name.";
+        if (name.Length is 0 or > NameMaxLength)
+            return Refuse(RenameDialog, name, $"The name must be 1 to {NameMaxLength} characters.");
+        if (name.Any(c => c is '/' or '\\' || char.IsControl(c)) || newName.EndsWith('.'))
+            return Refuse(RenameDialog, name, "The name can't contain / or \\, or end with a dot.");
+        if (Folders.SelectMany(f => f.Photos).Any(p => p != photo
+            && Gallery.PhotoName(p).Equals(newName, StringComparison.OrdinalIgnoreCase)))
+            return Refuse(RenameDialog, name, "There is already a photo with that name.");
 
-        if (NewFolderError is not null)
+        if (newPhoto != photo)
         {
-            NewFolderName = name;
+            await gallery.RenamePhotoAsync(photo, newPhoto);
+
+            // Photos are in name order, so a new name can mean a new place.
             await LoadAsync(cancellationToken);
-            return Page();
         }
 
-        db.Folders.Add(new Folder { Name = name });
-        await db.SaveChangesAsync(cancellationToken);
-        return RedirectToCurrent();
+        return RedirectToPhoto(CurrentFolder.Photos.IndexOf(newPhoto) + 1);
     }
 
-    private RedirectToPageResult RedirectToCurrent() =>
-        RedirectToPage(new { folderId = FolderId, number = Number });
-
-    private async Task MoveAsync(string blobName, int? folderId, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostRemoveAsync(string photo, CancellationToken cancellationToken)
     {
-        var photo = await db.Photos.FindAsync([blobName], cancellationToken);
+        if (!ModelState.IsValid)
+            return BadRequest();
 
-        if (folderId is null)
-        {
-            if (photo is not null)
-                db.Photos.Remove(photo);
-        }
-        else if (photo is null)
-            db.Photos.Add(new Photo { BlobName = blobName, FolderId = folderId.Value });
-        else
-            photo.FolderId = folderId.Value;
+        await LoadAsync(cancellationToken);
+        if (!Exists(photo))
+            return NotFound();
 
-        await db.SaveChangesAsync(cancellationToken);
+        await gallery.RemovePhotoAsync(photo);
+
+        Status = "Photo removed";
+        return RedirectToPhoto(Number);
     }
+
+    private bool Exists(string photo) => Folders.Any(f => f.Photos.Contains(photo));
+
+    private RedirectToPageResult RedirectToPhoto(int number) =>
+        RedirectToPage(new { folderId = FolderId, number });
 
     private async Task LoadAsync(CancellationToken cancellationToken)
     {
-        // Tracking would mix up photos whose names differ only in upper and lower case.
-        var folderIds = await db.Photos.AsNoTracking()
-            .ToDictionaryAsync(p => p.BlobName, p => p.FolderId, cancellationToken);
-        var folders = await db.Folders.OrderBy(f => f.Id).ToListAsync(cancellationToken);
-
-        var names = new List<string>();
-        await foreach (var blob in photos.GetBlobsAsync(cancellationToken: cancellationToken))
-            names.Add(blob.Name);
-
-        var namesByFolder = names.ToLookup(name => folderIds.TryGetValue(name, out var id) ? id : (int?)null);
-
-        Folders.Add(new FolderItem(null, Unsorted, namesByFolder[null].Count()));
-        Folders.AddRange(folders.Select(f => new FolderItem(f.Id, f.Name, namesByFolder[f.Id].Count())));
-
+        Folders = await gallery.GetFoldersAsync(cancellationToken);
         CurrentFolder = Folders.Find(f => f.Id == FolderId) ?? Folders[0];
         FolderId = CurrentFolder.Id;
 
         // Past the last photo comes the first one again.
-        if (Number < 1 || Number > CurrentFolder.Count)
+        if (Number < 1 || Number > CurrentFolder.Photos.Count)
             Number = 1;
 
-        PhotoName = namesByFolder[FolderId].ElementAtOrDefault(Number - 1);
-        if (PhotoName is not null)
-            PhotoUrl = await CreateLinkAsync(PhotoName, cancellationToken);
-    }
-
-    private async Task<Uri> CreateLinkAsync(string name, CancellationToken cancellationToken)
-    {
-        var expiresOn = DateTimeOffset.UtcNow.Add(LinkLifetime);
-        var key = await photos.GetParentBlobServiceClient()
-            .GetUserDelegationKeyAsync(null, expiresOn, cancellationToken);
-
-        var sas = new BlobSasBuilder(BlobSasPermissions.Read, expiresOn) { Protocol = SasProtocol.Https };
-        return photos.GetBlobClient(name).GenerateUserDelegationSasUri(sas, key.Value);
+        Photo = CurrentFolder.Photos.ElementAtOrDefault(Number - 1);
+        if (Photo is not null)
+            PhotoUrl = await gallery.CreateLinkAsync(Photo, cancellationToken);
     }
 }

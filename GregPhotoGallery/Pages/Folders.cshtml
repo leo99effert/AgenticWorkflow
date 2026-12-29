@@ -1,0 +1,91 @@
+@page
+@model FoldersModel
+@functions {
+    static string Many(int photos) => photos == 1 ? "1 photo" : $"{photos} photos";
+}
+<div class="folders">
+    <header>
+        <h1>Folders</h1>
+        <button class="new" type="button" popovertarget="@FoldersModel.NewDialog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            New folder
+        </button>
+    </header>
+    <p role="status">@Model.Status</p>
+
+    @foreach (var folder in Model.Folders)
+    {
+        <div class="folder">
+            <a class="name" asp-page="/Index" asp-route-folderId="@folder.Id">
+                <strong>@folder.Name</strong>
+                <span>@Many(folder.Photos.Count)</span>
+            </a>
+            @if (folder.Id is not null)
+            {
+                <button class="small" type="button" popovertarget="@FoldersModel.RenameDialog(folder.Id)" aria-label="Rename @folder.Name">Rename</button>
+                <button class="small" type="button" popovertarget="remove-@folder.Id" aria-label="Remove @folder.Name">Remove</button>
+            }
+        </div>
+    }
+</div>
+
+<div id="@FoldersModel.NewDialog" popover role="dialog" aria-labelledby="new-title">
+    <form method="post" asp-page-handler="Create" asp-route-folderId="@Model.FolderId" asp-route-number="@Model.Number">
+        <h2 id="new-title">New folder</h2>
+        @{ NameField(FoldersModel.NewDialog, ""); }
+        <div class="answers">
+            <button type="button" popovertarget="@FoldersModel.NewDialog" popovertargetaction="hide">Cancel</button>
+            <button>Create</button>
+        </div>
+    </form>
+</div>
+
+@foreach (var folder in Model.Folders.Where(f => f.Id is not null))
+{
+    var renameDialog = FoldersModel.RenameDialog(folder.Id);
+
+    <div id="@renameDialog" popover role="dialog" aria-labelledby="@renameDialog-title">
+        <form method="post" asp-page-handler="Rename" asp-route-folderId="@Model.FolderId" asp-route-number="@Model.Number">
+            <h2 id="@renameDialog-title">Rename folder</h2>
+            <input type="hidden" name="id" value="@folder.Id">
+            @{ NameField(renameDialog, folder.Name); }
+            <div class="answers">
+                <button type="button" popovertarget="@renameDialog" popovertargetaction="hide">Cancel</button>
+                <button>Save</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="remove-@folder.Id" popover role="dialog" aria-labelledby="remove-@folder.Id-title">
+        <form method="post" asp-page-handler="Remove" asp-route-folderId="@Model.FolderId" asp-route-number="@Model.Number">
+            <h2 id="remove-@folder.Id-title">Remove folder?</h2>
+            <input type="hidden" name="id" value="@folder.Id">
+            @if (folder.Photos.Count == 0)
+            {
+                <p>@folder.Name is empty.</p>
+            }
+            else
+            {
+                <p>@folder.Name has @Many(folder.Photos.Count). The photos are kept and go to Unsorted.</p>
+            }
+            <div class="answers">
+                <button type="button" popovertarget="remove-@folder.Id" popovertargetaction="hide" autofocus>Cancel</button>
+                <button class="danger">Remove</button>
+            </div>
+        </form>
+    </div>
+}
+
+@{
+    void NameField(string dialog, string name)
+    {
+        var refused = Model.OpenDialog == dialog;
+        <div class="field">
+            <input name="name" value="@(refused ? Model.RefusedName : name)" aria-label="Name" maxlength="@Folder.NameMaxLength" required autofocus autocomplete="off" onfocus="this.select()">
+        </div>
+        @if (refused)
+        {
+            <p role="alert">@Model.RefusedBecause</p>
+        }
+    }
+}

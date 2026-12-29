@@ -12,6 +12,7 @@ builder.Services.AddSingleton(new BlobContainerClient(
 // The database pauses when idle and takes about a minute to wake, hence the retries and the long Connect Timeout.
 builder.Services.AddDbContext<GregDbContext>(options => options.UseSqlServer(
     builder.Configuration.GetConnectionString("Greg"), sql => sql.EnableRetryOnFailure()));
+builder.Services.AddScoped<Gallery>();
 
 var app = builder.Build();
 

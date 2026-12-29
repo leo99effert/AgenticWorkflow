@@ -1,0 +1,97 @@
+@{
+    var page = (string?)ViewContext.RouteData.Values["page"];
+    var openDialog = (string?)ViewData["OpenDialog"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Greg the Photo Gallery</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;display=swap">
+    <style>
+        body { margin: 0; background: #061d25; color: #f3f7f7; font: 16px Sora, system-ui, sans-serif; }
+        main { box-sizing: border-box; width: 100%; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: #0d3440; display: flex; flex-direction: column; }
+        button, input { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 3px solid #ffb79e; outline-offset: 2px; }
+        svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .small { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #1b4a58; font-size: 15px; font-weight: 700; }
+
+        .top { padding: 14px 16px; }
+        .look-in, .icon { box-sizing: border-box; border: 0; border-radius: 12px; background: #1b4a58; }
+        .look-in { width: 100%; min-height: 52px; padding: 6px 16px; display: flex; align-items: center; gap: 10px; text-align: left; }
+        .look-in .name { font-size: 18px; font-weight: 700; }
+        .icon { flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+
+        #look-in { position: absolute; inset: 74px 0 auto; box-sizing: border-box; width: calc(min(100%, 430px) - 32px); margin: 0 auto; padding: 10px; border: 0; border-radius: 18px; background: #f3f7f7; color: #0d3440; }
+        #look-in > span { display: block; padding: 8px 14px; font-size: 14px; color: #41606a; }
+        #look-in a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 10px; }
+        #look-in .name { font-weight: 600; }
+        #look-in [aria-current] { background: #ffb79e; }
+
+        .photo { flex: 1 1 300px; min-height: 260px; position: relative; background: #082630; display: grid; place-items: center; }
+        .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+        .photo p { margin: 0; padding: 24px; color: #bcd3d8; }
+        .about { padding: 10px 16px 0; min-height: 48px; display: flex; align-items: center; gap: 8px; }
+        .about .name { font-weight: 600; }
+
+        .browse { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+        .browse [role=status] { flex: 1; min-width: 0; text-align: center; font-size: 15px; overflow-wrap: anywhere; }
+        .undo { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #f3f7f7; color: #0d3440; font-weight: 700; }
+
+        .move { padding: 0 16px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .move button { min-height: 52px; padding: 6px 8px; border: 0; border-radius: 12px; background: #ffb79e; color: #2b1108; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+        .move button:disabled { background: #1b4a58; color: #d3e3e7; cursor: default; }
+
+        .folders { flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+        .folders header { min-height: 52px; display: flex; align-items: center; gap: 12px; }
+        .folders h1 { flex: 1; margin: 0; font-size: 24px; line-height: 1.2; }
+        .new { min-height: 52px; padding: 0 20px 0 16px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; background: #ffb79e; color: #2b1108; font-weight: 700; }
+        .folders [role=status] { margin: 0; min-height: 24px; font-size: 15px; color: #d3e3e7; overflow-wrap: anywhere; }
+        .folder { box-sizing: border-box; min-height: 68px; padding: 8px 12px 8px 4px; display: flex; align-items: center; gap: 8px; border-radius: 14px; background: #082630; }
+        .folder a { box-sizing: border-box; min-height: 48px; padding: 2px 12px; border-radius: 10px; }
+        .folder strong, .folder a span { display: block; }
+        .folder a span { font-size: 14px; color: #bcd3d8; }
+
+        .pages { padding: 8px 16px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; background: #082630; }
+        .pages a { min-height: 48px; display: grid; place-items: center; border-radius: 12px; font-weight: 700; }
+        .pages [aria-current] { background: #ffb79e; color: #2b1108; }
+
+        [role=dialog] { box-sizing: border-box; width: calc(min(100%, 430px) - 32px); padding: 20px; border: 0; border-radius: 18px; background: #f3f7f7; color: #0d3440; }
+        [role=dialog]::backdrop { background: rgba(6, 29, 37, .8); }
+        [role=dialog] :focus-visible { outline-color: #0d3440; }
+        [role=dialog] form { display: grid; gap: 14px; }
+        [role=dialog] h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+        [role=dialog] p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+        [role=dialog] [role=alert] { font-size: 14px; color: #a3200d; }
+        .field { display: flex; align-items: center; gap: 8px; }
+        .field input { flex: 1; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 0 14px; border: 2px solid #41606a; border-radius: 10px; background: #fff; }
+        .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .answers button { min-height: 48px; border: 0; border-radius: 10px; background: #ffb79e; color: #2b1108; font-weight: 700; }
+        .answers [type=button] { border: 2px solid #41606a; background: transparent; color: #0d3440; }
+        .answers .danger { background: #a3200d; color: #fff; }
+    </style>
+</head>
+<body>
+<main>
+    @RenderBody()
+    <nav class="pages" aria-label="Pages">
+        <a asp-page="/Index" asp-route-folderId="@ViewData["FolderId"]" asp-route-number="@ViewData["Number"]" aria-current="@(page == "/Index" ? "page" : null)">Photos</a>
+        <a asp-page="/Folders" asp-route-folderId="@ViewData["FolderId"]" asp-route-number="@ViewData["Number"]" aria-current="@(page == "/Folders" ? "page" : null)">Folders</a>
+    </nav>
+</main>
+<script>
+    // A double tap must not send the same form twice.
+    let sent = false;
+    addEventListener('submit', event => { if (sent) event.preventDefault(); sent = true; });
+    addEventListener('pageshow', () => sent = false);
+    @if (openDialog is not null)
+    {
+        <text>document.getElementById('@openDialog').showPopover();</text>
+    }
+</script>
+</body>
+</html>
