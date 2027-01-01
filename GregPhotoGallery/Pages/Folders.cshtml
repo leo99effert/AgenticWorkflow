@@ -13,20 +13,22 @@
     </header>
     <p role="status">@Model.Status</p>
 
-    @foreach (var folder in Model.Folders)
-    {
-        <div class="folder">
-            <a class="name" asp-page="/Index" asp-route-folderId="@folder.Id">
-                <strong>@folder.Name</strong>
-                <span>@Many(folder.Photos.Count)</span>
-            </a>
-            @if (folder.Id is not null)
-            {
-                <button class="small" type="button" popovertarget="@FoldersModel.RenameDialog(folder.Id)" aria-label="Rename @folder.Name">Rename</button>
-                <button class="small" type="button" popovertarget="remove-@folder.Id" aria-label="Remove @folder.Name">Remove</button>
-            }
-        </div>
-    }
+    <div class="list">
+        @foreach (var folder in Model.Folders)
+        {
+            <div class="folder">
+                <a class="name" asp-page="/Index" asp-route-folderId="@folder.Id">
+                    <strong>@folder.Name</strong>
+                    <span>@Many(folder.Photos.Count)</span>
+                </a>
+                @if (folder.Id is not null)
+                {
+                    <button class="small" type="button" popovertarget="@FoldersModel.RenameDialog(folder.Id)" aria-label="Rename @folder.Name">Rename</button>
+                    <button class="small" type="button" popovertarget="remove-@folder.Id" aria-label="Remove @folder.Name">Remove</button>
+                }
+            </div>
+        }
+    </div>
 </div>
 
 <div id="@FoldersModel.NewDialog" popover role="dialog" aria-labelledby="new-title">
