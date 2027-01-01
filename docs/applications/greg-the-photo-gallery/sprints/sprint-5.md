@@ -13,3 +13,5 @@ Likely cause: the page has a minimum height of 100dvh but no maximum height.
 This sprint is iterative and may need several deployments. Caleb tests at iPhone 17 screen size before each deployment, then the operator verifies on Azure.
 
 Done when the operator can use both pages on an iPhone 17 in Safari, in the Azure hosted UI, without scrolling the page itself.
+
+The sprint is done, the bug could not fully be resolved do to conflicts between Greg-UI and the floating address bar in Safari. But by saving the app as a shortcut ("Add to Home Screen"), the address bar can be removed. This work around combined with the added max height is a sufficient solution for this sprint.&#x20;

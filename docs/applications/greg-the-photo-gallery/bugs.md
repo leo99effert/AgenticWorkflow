@@ -1,4 +1,3 @@
 # Bugs
 
-* Full height not visible on IPhone 17.
-
+* Text (and arrows) are too big. Making the content difficult to fit on screen.
